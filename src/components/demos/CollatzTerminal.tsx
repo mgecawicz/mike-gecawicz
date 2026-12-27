@@ -101,11 +101,11 @@ export function CollatzTerminal() {
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = "#ffb703";
+      ctx.strokeStyle = "#dce6f0";
       ctx.lineWidth = 1.5;
       ctx.stroke();
       const [hx, hy] = pts[upto - 1];
-      ctx.fillStyle = "#eae8e3";
+      ctx.fillStyle = "#e0668c";
       ctx.fillRect(hx - 1.5, hy - 1.5, 3, 3);
       if (p < 1) raf = requestAnimationFrame(draw);
     };
@@ -154,7 +154,7 @@ export function CollatzTerminal() {
             spellCheck={false}
           />
           <button type="submit" data-cursor="link">
-            RUN ⏎
+            Run
           </button>
         </form>
       </div>

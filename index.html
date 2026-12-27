@@ -6,7 +6,8 @@
     <title>Mike Gecawicz — Agentic Engineer</title>
     <meta name="description" content="Mike Gecawicz is an agentic engineer and creative technologist in Cary, NC. Director of Software Engineering at AmbientSkye. Systems, simulation, WebAssembly, and generative design." />
     <meta name="author" content="Mike Gecawicz" />
-    <meta name="theme-color" content="#0a0a0e" />
+    <meta name="theme-color" content="#e3eaf1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#240a14" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://mkgz.me/" />
 
     <meta property="og:type" content="website" />
@@ -24,10 +25,17 @@
     <meta name="twitter:description" content="Agentic engineer and creative technologist in Cary, NC. Systems, simulation, WebAssembly, and generative design." />
     <meta name="twitter:image" content="https://mkgz.me/og.jpg" />
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23ffb703' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E" />
-    <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233b0d20'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%23e3eaf1' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E" />
+    <!-- Prototype only: self-host both fonts before this ships. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" />
+    <link rel="stylesheet" href="/src/styles/v4.css" />
+    <style>
+      .is-pay body { visibility: hidden; }
+    </style>
+    <script>
+      if (/^\/pay\/?$/.test(location.pathname)) document.documentElement.className = "is-pay";
+    </script>
 
     <script type="application/ld+json">
     {
@@ -50,7 +58,7 @@
         "@type": "CollegeOrUniversity",
         "name": "University of Maine"
       },
-      "knowsAbout": ["Agentic AI", "AI Agents", "Software Engineering", "AWS", "WebAssembly", "React", "Blender", "3D Printing", "Embedded Systems"],
+      "knowsAbout": ["Agentic AI", "AI Agents", "Software Engineering", "AWS", "WebAssembly", "React", "3D Printing", "Embedded Systems"],
       "sameAs": [
         "https://github.com/mgecawicz",
         "https://www.linkedin.com/in/michael-gecawicz-39a14490",
@@ -62,25 +70,189 @@
       ]
     }
     </script>
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
-      <main style="font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem;">
+    <a class="skip" href="#work">Skip to the work</a>
+
+    <header class="top">
+      <div class="bar">
         <h1>Mike Gecawicz</h1>
-        <p>Agentic engineer and creative technologist in Cary, NC. Director of
-        Software Engineering at AmbientSkye. Previously INVIDI Technologies,
-        Bridge Networking (CTO/co-founder), and MIM Laboratories at the
-        University of Maine, where I co-authored an ICMI '20 paper and a patent
-        application on virtual flavor simulation.</p>
-        <p>This site is interactive and needs JavaScript for the good parts:
-        a GPU particle field, live WebAssembly and flocking demos, and an A*
-        maze solver.</p>
-        <p>Email: <a href="mailto:mike@mkgz.me">mike@mkgz.me</a> ·
-        GitHub: <a href="https://github.com/mgecawicz">mgecawicz</a> ·
-        Blog: <a href="https://blog.mkgz.me">blog.mkgz.me</a></p>
-      </main>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#lab">Lab</a>
+          <a href="#about">About</a>
+          <a href="https://blog.mkgz.me">Blog</a>
+        </nav>
+      </div>
+      <p class="lede">
+        I run software engineering at AmbientSkye, where we are building a next-generation strategic
+        analysis platform. I&nbsp;also do consulting for technical teams around the world.
+      </p>
+      <a class="button" href="mailto:mike@mkgz.me">Email me</a>
+      <canvas class="coral" aria-hidden="true"></canvas>
+    </header>
+
+    <main>
+      <section id="work" class="work" aria-label="Work">
+        <article class="lead">
+          <div class="lead-copy">
+            <h2>What I’m building at AmbientSkye</h2>
+            <p>
+              My day job is leading the engineering team behind AmbientSkye, software that helps
+              companies in regulated industries make big strategic decisions. Our first customers
+              are in pharma. I look after architecture, delivery and hiring.
+            </p>
+            <p>
+              One piece of it is SENTINEL, our scenario engine. You ask it a hard question, and
+              about ten minutes later you get a sourced assessment. This is how it gets there.
+            </p>
+            <a class="link" href="https://www.ambientskye.com/">Visit AmbientSkye</a>
+            <dl class="facts">
+              <div><dt>Microservices behind the platform</dt><dd>33</dd></div>
+              <div><dt>Database tables, isolated by customer</dt><dd>86</dd></div>
+              <div><dt>Time to fully set up a customer</dt><dd>About 6 weeks</dd></div>
+            </dl>
+          </div>
+          <figure class="debate">
+            <figcaption>How SENTINEL works</figcaption>
+            <p>Your question goes to five AI agents, each arguing from its own point of view:</p>
+            <ul>
+              <li><span>Resilience</span></li>
+              <li><span>Fragility</span></li>
+              <li><span>Historian</span></li>
+              <li><span>Opportunity</span></li>
+              <li><span>Deception</span></li>
+            </ul>
+            <p>A sixth agent weighs the arguments and writes one assessment, with a source for every claim.</p>
+          </figure>
+        </article>
+
+        <h2 class="others">Other things I’ve made</h2>
+        <article class="piece">
+          <h3>Valley Ball</h3>
+          <div>
+            <p>
+              A wooden labyrinth made for folding iPhones. Fold the phone like a book, tilt it, and
+              roll a steel ball through the crease and past the holes. It works on iPhones that
+              don’t fold, too.
+            </p>
+            <a class="link" href="https://apps.apple.com/us/app/valley-ball/id6843752883">Get it on the App Store</a>
+          </div>
+          <p class="piece-meta">New. Free, with twenty levels. Needs iOS 27.1 or later.</p>
+        </article>
+
+        <article class="piece">
+          <h3>Card Coach</h3>
+          <div>
+            <p>
+              A poker and blackjack trainer that shows the math behind every decision. All of it is
+              worked out on your device, so it runs offline with no accounts, ads or tracking.
+            </p>
+            <a class="link" href="https://apps.apple.com/us/app/card-coach-blackjack-poker/id6819823080">Get it on the App Store</a>
+          </div>
+          <p class="piece-meta">iPhone, iPad, Android and web. Published by my company, MKGZ LLC.</p>
+        </article>
+
+        <article class="piece">
+          <h3>Virtual flavor</h3>
+          <div>
+            <p>
+              Hardware that makes plain water taste like something else, using electric taste, smell,
+              color and heat. I co-authored the study and I’m a named inventor on the patent
+              application.
+            </p>
+            <a class="link" href="https://dl.acm.org/doi/10.1145/3382507.3418862">Read the ICMI ’20 paper</a>
+          </div>
+          <p class="piece-meta">MIM Laboratories, University of Maine. US patent application 63/056,202.</p>
+        </article>
+
+        <article class="piece">
+          <h3>DEFRAG</h3>
+          <div>
+            <p>
+              A game set in a pitch-black megastructure that only renders where you’ve scanned it.
+              Every surface is made of text, every sound is synthesized live, and your map slowly
+              forgets itself.
+            </p>
+            <a class="link" href="/downloads/DEFRAG-1.0.1.dmg" download>Download for Mac (1.1 MB)</a>
+          </div>
+          <p class="piece-meta">Native Swift and Metal. macOS 13 or later.</p>
+        </article>
+
+        <article class="piece">
+          <h3>SVG Stencil</h3>
+          <div>
+            <p>
+              Turns any SVG into a stencil you can 3D print, with bridges added so your O’s keep
+              their middles.
+            </p>
+            <a class="link" href="/downloads/SVG-Stencil.dmg" download>Download for Mac (772 KB)</a>
+          </div>
+          <p class="piece-meta">SwiftUI and SceneKit, no dependencies. macOS 13 or later.</p>
+        </article>
+      </section>
+
+      <section id="lab" class="lab" aria-labelledby="lab-title">
+        <div class="lab-head">
+          <h2 id="lab-title">Running in your browser right now</h2>
+          <p>Move through the flock and it scatters. Hold down and it comes to you.</p>
+        </div>
+        <div class="demo demo-flock" data-demo="flock"></div>
+        <div class="demo-pair">
+          <div>
+            <div class="demo demo-maze" data-demo="maze"></div>
+            <h3>A* through a maze</h3>
+            <p>It carves a new maze, then searches for the way out. Rose is what it’s considering; the pale line is the answer.</p>
+          </div>
+          <div>
+            <div class="demo demo-collatz" data-demo="collatz"></div>
+            <h3>Collatz in 115 bytes</h3>
+            <p>Your number goes to a WebAssembly program smaller than this paragraph. The chart plots every step it takes on the way down to 1.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <img src="/media/v4/portrait.webp" width="399" height="400" loading="lazy" alt="Portrait of Mike Gecawicz, wearing round wire-rimmed glasses, outdoors in front of a wooden fence" />
+        <div class="about-copy">
+          <h2 id="about-title">I like to solve problems via nuanced and creative modes.</h2>
+          <p>
+            I studied new media and computer science at the University of Maine. Since then I’ve built
+            ad decisioning for live TV, co-founded a startup and shipped its iPhone app, and spent
+            two years in a lab simulating flavor. Now I live in Cary, North Carolina with my girlfriend, our dog and three cats.
+          </p>
+          <table class="history">
+            <caption class="sr-only">Work history</caption>
+            <tbody>
+              <tr><th scope="row">AmbientSkye</th><td>Director of Software Engineering</td><td>Now</td></tr>
+              <tr><th scope="row">INVIDI Technologies</th><td>Software Developer</td><td>2021–2025</td></tr>
+              <tr><th scope="row">Bridge Networking</th><td>CTO and co-founder</td><td>2020–2021</td></tr>
+              <tr><th scope="row">MIM Laboratories</th><td>Product Designer, Electrical Engineer</td><td>2019–2021</td></tr>
+              <tr><th scope="row">ASAP Media Services</th><td>Project Manager, UX, Developer</td><td>2018–2019</td></tr>
+              <tr><th scope="row">D3 Technical Partners</th><td>Development and Integration Consultant</td><td>2013–now</td></tr>
+              <tr><th scope="row">Trident Communication</th><td>Mechanical Designer</td><td>2013–now</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <h2>What are you trying to ship?</h2>
+      <a class="contact-mail" href="mailto:mike@mkgz.me">mike@mkgz.me</a>
+      <div class="contact-foot">
+        <ul>
+          <li><a href="https://github.com/mgecawicz">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/michael-gecawicz-39a14490">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/c/MikeGecawicz">YouTube</a></li>
+          <li><a href="https://www.printables.com/@MichaelGecaw_1054361">Printables</a></li>
+          <li><a href="https://www.instagram.com/mgswich/">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@the_mgec">TikTok</a></li>
+        </ul>
+        <p><a href="/pay">Pay for a consultation</a></p>
+        <p>© 2026 MKGZ LLC</p>
+      </div>
+    </footer>
   </body>
 </html>

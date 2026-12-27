@@ -168,11 +168,11 @@ export function AStarMaze() {
     const { visits, path } = solve(grid);
     setStats({ visited: visits.length, path: path.length });
 
-    const ink = "#0a0a0e";
-    const wallC = "#1c1c26";
-    const boneDim = "rgba(234,232,227,0.10)";
-    const cyan = "rgba(89,199,242,0.55)";
-    const amber = "#ffb703";
+    const ink = "#240a14";
+    const wallC = "#54293a";
+    const boneDim = "rgba(220,230,240,0.16)";
+    const cyan = "rgba(224,102,140,0.7)";
+    const amber = "#e3eaf1";
 
     const rect = (i: number, color: string, inset = 0) => {
       const x = (i % COLS) * cell;
@@ -236,8 +236,8 @@ export function AStarMaze() {
           rect(path[pi], amber, Math.max(1, cell * 0.22));
         }
         if (pi >= path.length) {
-          rect(1 * COLS + 1, "#59c7f2", 0);
-          rect((ROWS - 2) * COLS + COLS - 2, "#59c7f2", 0);
+          rect(1 * COLS + 1, "#e0668c", 0);
+          rect((ROWS - 2) * COLS + COLS - 2, "#e0668c", 0);
           return; // done
         }
       }
@@ -260,10 +260,10 @@ export function AStarMaze() {
           onClick={() => setRunId((r) => r + 1)}
           data-cursor="link"
         >
-          ↻ REGENERATE
+          New maze
         </button>
         <span className="mono-label demo-stat">
-          VISITED {stats.visited} / PATH {stats.path}
+          {stats.visited} cells searched, {stats.path} on the path
         </span>
       </div>
     </div>

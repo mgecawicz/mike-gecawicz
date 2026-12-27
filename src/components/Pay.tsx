@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { pay, site } from "../content";
-import { Footer } from "./Footer";
 
 /**
  * /pay: Stripe's embedded Checkout form, hand-wired like everything else.
@@ -37,23 +36,23 @@ declare global {
   }
 }
 
-// Stripe's "night" theme, retuned to the site palette (see :root tokens).
-const appearance = {
-  theme: "night",
+// Stripe's own themes, retuned to the site palette (see :root in v4.css).
+const appearance = (dark: boolean) => ({
+  theme: dark ? "night" : "stripe",
   inputs: "spaced",
   labels: "auto",
   variables: {
-    borderRadius: "4px",
-    colorBackground: "#0e0e15",
-    colorDanger: "#ff6b6b",
-    colorPrimary: "#ffb703",
-    colorSuccess: "#00c853",
-    colorText: "#eae8e3",
+    borderRadius: "0px",
+    colorBackground: dark ? "#33111f" : "#ffffff",
+    colorDanger: dark ? "#ff9d8f" : "#a8201a",
+    colorPrimary: dark ? "#dce6f0" : "#3b0d20",
+    colorSuccess: dark ? "#8fd6ac" : "#1c6b42",
+    colorText: dark ? "#dce6f0" : "#3b0d20",
     fontFamily: "system-ui, sans-serif",
     fontSizeBase: "16px",
     spacingUnit: "4px",
   },
-};
+});
 
 type Session = {
   status: "open" | "complete" | "expired";
@@ -144,7 +143,7 @@ export default function Pay() {
 
       const checkout = Stripe(pay.publishableKey).initCheckoutFormSdk({
         clientSecret: session.client_secret,
-        appearance,
+        appearance: appearance(matchMedia("(prefers-color-scheme: dark)").matches),
       });
       const form = checkout.createForm({ layout: "expanded" });
       form.mount("#checkout-form");
@@ -175,16 +174,16 @@ export default function Pay() {
 
   return (
     <>
-      <main>
-        <section className="section pay">
-          <a className="mono-label pay-back" href="/">
-            ← MKGZ.ME
-          </a>
-          <div className="section-heading">
-            <span className="section-index">PAY</span>
-            <h1 className="section-title">{pay.title}</h1>
-            <hr className="pay-rule" />
-          </div>
+      <header className="bar pay-bar">
+        <a className="pay-home" href="/">
+          Mike Gecawicz
+        </a>
+        <nav aria-label="Main">
+          <a href="/">Back to the site</a>
+        </nav>
+      </header>
+      <main className="pay">
+          <h1>{pay.title}</h1>
 
           {phase.name === "result" ? (
             <Result session={phase.session} amount={amount} />
@@ -194,8 +193,8 @@ export default function Pay() {
 
           {phase.name === "amount" && (
             <form className="pay-amount-form" onSubmit={onSubmit} noValidate>
-              <label className="mono-label" htmlFor="pay-amount">
-                AMOUNT (USD)
+              <label htmlFor="pay-amount">
+                Amount in US dollars
               </label>
               <div className="pay-amount-row">
                 <span className="pay-amount-field">
@@ -212,17 +211,17 @@ export default function Pay() {
                     aria-describedby="pay-amount-hint"
                   />
                 </span>
-                <button className="pay-continue" type="submit">
-                  CONTINUE →
+                <button className="button" type="submit">
+                  Continue to payment
                 </button>
               </div>
               <p
                 id="pay-amount-hint"
-                className={`mono-label pay-hint${invalid ? " is-invalid" : ""}`}
+                className={`pay-hint${invalid ? " is-invalid" : ""}`}
                 role={invalid ? "alert" : undefined}
               >
-                {invalid ? "ENTER AN AMOUNT " : ""}BETWEEN ${pay.minAmount.toLocaleString("en-US")}{" "}
-                AND ${pay.maxAmount.toLocaleString("en-US")}
+                {invalid ? "Enter an amount between" : "Between"} ${pay.minAmount.toLocaleString("en-US")}{" "}
+                and ${pay.maxAmount.toLocaleString("en-US")}
               </p>
             </form>
           )}
@@ -230,29 +229,33 @@ export default function Pay() {
           {phase.name === "form" && amount && (
             <p className="pay-amount">
               {amount}{" "}
-              <a className="mono-label pay-change" href="/pay">
-                CHANGE
+              <a className="pay-change" href="/pay">
+                Change amount
               </a>
             </p>
           )}
 
           {(phase.name === "loading" || phase.name === "checking") && (
-            <p className="mono-label pay-status" role="status">
-              {phase.name === "loading" ? "LOADING SECURE FORM…" : "CONFIRMING PAYMENT…"}
+            <p className="pay-status" role="status">
+              {phase.name === "loading" ? "Loading the secure form…" : "Confirming your payment…"}
             </p>
           )}
           {phase.name === "error" && (
-            <p className="mono-label pay-status" role="alert">
-              {phase.message} <a href={sessionId ? window.location.href : "/pay"}>TRY AGAIN</a> OR
-              EMAIL <a href={`mailto:${site.email}`}>{site.email}</a>
+            <p className="pay-status" role="alert">
+              {phase.message} <a href={sessionId ? window.location.href : "/pay"}>Try again</a> or
+              email <a href={`mailto:${site.email}`}>{site.email}</a>
             </p>
           )}
 
           {/* Stripe mounts its iframe here; it has to exist before startCheckout runs. */}
           {!sessionId && <div id="checkout-form" className="pay-form" />}
-        </section>
       </main>
-      <Footer />
+      <footer className="pay-foot">
+        <p>© {new Date().getFullYear()} MKGZ LLC</p>
+        <p>
+          Questions? <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </footer>
     </>
   );
 }
@@ -261,7 +264,6 @@ function Result({ session, amount }: { session: Session; amount: string | null }
   if (session.status === "complete" && session.payment_status !== "unpaid") {
     return (
       <>
-        <p className="mono-label">PAYMENT RECEIVED</p>
         <p className="pay-result">Thank you{amount ? `. ${amount} paid.` : "."}</p>
         <p className="pay-lede pay-status">
           Stripe is emailing your receipt. Questions?{" "}
@@ -273,7 +275,6 @@ function Result({ session, amount }: { session: Session; amount: string | null }
   if (session.status === "complete") {
     return (
       <>
-        <p className="mono-label">PAYMENT PROCESSING</p>
         <p className="pay-result">Your payment is on its way.</p>
         <p className="pay-lede pay-status">
           Some payment methods take a little while to clear. Stripe will email you when it
@@ -284,7 +285,6 @@ function Result({ session, amount }: { session: Session; amount: string | null }
   }
   return (
     <>
-      <p className="mono-label">NOT PAID</p>
       <p className="pay-result">That payment didn't go through.</p>
       <p className="pay-lede pay-status">
         You haven't been charged. <a href="/pay">Try again</a> or email{" "}

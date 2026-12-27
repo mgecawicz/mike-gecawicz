@@ -61,7 +61,7 @@ export function BoidsCanvas() {
         });
       }
       boids.length = target;
-      ctx.fillStyle = "#0a0a0e";
+      ctx.fillStyle = "#240a14";
       ctx.fillRect(0, 0, w, h);
     };
 
@@ -168,7 +168,7 @@ export function BoidsCanvas() {
 
     const draw = () => {
       // translucent wash = motion trails
-      ctx.fillStyle = "rgba(10, 10, 14, 0.16)";
+      ctx.fillStyle = "rgba(36, 10, 20, 0.24)";
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < boids.length; i++) {
         const b = boids[i];
@@ -181,7 +181,7 @@ export function BoidsCanvas() {
         ctx.lineTo(-3, 2.6);
         ctx.lineTo(-3, -2.6);
         ctx.closePath();
-        ctx.fillStyle = i % 17 === 0 ? "#ffb703" : "rgba(234,232,227,0.72)";
+        ctx.fillStyle = i % 17 === 0 ? "#e0668c" : "rgba(220,230,240,0.8)";
         ctx.fill();
         ctx.restore();
       }
@@ -267,9 +267,9 @@ export function BoidsCanvas() {
     <div className="boids" data-cursor="demo">
       <canvas ref={canvasRef} className="boids-canvas" aria-label="Boids flocking simulation" />
       <div className="demo-controls">
-        {slider("separate", "SEPARATION")}
-        {slider("align", "ALIGNMENT")}
-        {slider("cohere", "COHESION")}
+        {slider("separate", "Separation")}
+        {slider("align", "Alignment")}
+        {slider("cohere", "Cohesion")}
       </div>
     </div>
   );

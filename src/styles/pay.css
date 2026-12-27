@@ -1,0 +1,43 @@
+/* /pay only. Tokens, .bar and .button come from v4.css. */
+.pay-bar, .pay, .pay-foot { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
+.pay-home { font-weight: 600; }
+.pay { min-height: 72svh; padding-block: clamp(2.5rem, 10svh, 7rem) 4rem; }
+.pay h1 {
+  font: 440 clamp(2rem, 5vw, 3rem)/1.15 var(--display);
+  font-stretch: 88%;
+}
+.pay-lede { margin-top: 1rem; color: var(--soft); max-width: 46ch; }
+.pay-amount-form { margin-top: 2.6rem; }
+.pay-amount-form label { font-weight: 600; }
+.pay-amount-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.6rem; }
+.pay-amount-field {
+  flex: 1 1 14rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+  min-height: 3.75rem;
+  background: light-dark(#fff, #33111f);
+  border: 1px solid light-dark(#8d6b7a, #8d6b7a);
+  font: 440 1.6rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.pay-amount-field:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pay-amount-field:has([aria-invalid="true"]) { border-color: var(--bad); }
+.pay-amount-field input { width: 100%; min-width: 0; min-height: 3.6rem; outline: none; }
+.pay-amount-field input::placeholder { color: var(--soft); }
+.pay { --bad: light-dark(#a8201a, #ff9d8f); }
+.pay .button { margin: 0; min-height: 3.75rem; }
+.pay-hint { margin-top: 0.7rem; color: var(--soft); }
+.pay-hint.is-invalid { color: var(--bad); }
+.pay-amount { margin-top: 2rem; font: 440 2rem/1.2 var(--display); }
+.pay-change { margin-left: 0.6rem; font: 400 1rem/1.2 var(--body); text-decoration-thickness: 1px; }
+.pay-form { margin-top: 2rem; }
+.pay-status { margin-top: 2rem; }
+.pay-result { margin-top: 1.6rem; font: 440 1.6rem/1.25 var(--display); }
+.pay-result + .pay-status { margin-top: 0.7rem; }
+.pay-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 2rem;
+  padding-block: 1.5rem; border-top: 1px solid var(--rule); color: var(--soft);
+}
+.pay-foot a { color: var(--ink); text-decoration-thickness: 1px; }
